@@ -6,6 +6,7 @@ package database_layer_package;
 import java.sql.*;
 import java.io.*;
 import java.util.*;
+import org.mindrot.jbcrypt.BCrypt;
 /**
  *
  * @author RSS - Siphelele

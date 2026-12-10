@@ -1,3 +1,29 @@
-gitignore.io help:
-  list    - lists the operating systems, programming languages and IDE input types
-  :types: - creates .gitignore files for types of operating systems, programming languages or IDEs
+
+# Java compiled files
+*.class
+
+# NetBeans build directories
+build/
+dist/
+nbproject/private/
+
+# Maven build directory
+target/
+
+# IDE configuration
+.idea/
+*.iml
+
+# Log files
+*.log
+
+# Database credentials
+Security_File.properties
+
+# Environment files
+.env
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
