@@ -1,0 +1,10 @@
+sign_package\Sign_in.class
+Authenticate_Filter\Auth.class
+connection_package\Connection_Class.class
+database_layer_package\DAO_Class.class
+login_package\Loggin.class
+Authenticate_Filter\Auth$RequestWrapper.class
+com\mycompany\jsp_project\resources\JakartaEE10Resource.class
+Authenticate_Filter\Auth$ResponseWrapper.class
+com\mycompany\jsp_project\resources\Test_Class.class
+com\mycompany\jsp_project\JakartaRestConfiguration.class
