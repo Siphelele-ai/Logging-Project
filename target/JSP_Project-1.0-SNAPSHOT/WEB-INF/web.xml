@@ -16,6 +16,10 @@
         <servlet-name>Loggin</servlet-name>
         <servlet-class>login_package.Loggin</servlet-class>
     </servlet>
+    <servlet>
+        <servlet-name>Log_out</servlet-name>
+        <servlet-class>Logout.Log_out</servlet-class>
+    </servlet>
     <servlet-mapping>
         <servlet-name>Sign_in</servlet-name>
         <url-pattern>/Sign_in</url-pattern>
@@ -23,6 +27,10 @@
     <servlet-mapping>
         <servlet-name>Loggin</servlet-name>
         <url-pattern>/Loggin</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>Log_out</servlet-name>
+        <url-pattern>/Log_out</url-pattern>
     </servlet-mapping>
     <session-config>
         <session-timeout>

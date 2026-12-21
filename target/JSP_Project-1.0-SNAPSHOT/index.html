@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
     <head>
-        <title>Registration page</title>
+        <title>Welcome Page</title>
         <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
         <!-- connect these pages to CSS styling -->
         <link rel="stylesheet" href="style.css"/>
@@ -10,16 +10,30 @@
     </head>
     <body>
         
-        <div class="container">
-            
-            <form class="class card" action="sign" method="POST">
-                
-                
-                
-                
+        <main class="container">
+
+    <h1 class="Welcome-title">Welcome</h1>
+
+    <div class="card">
+        <h2 class="sub-title">Please check in</h2>
+
+        <div class="button-group">
+
+            <form action="Sign_in.jsp" method="POST">
+                <button type="submit" class="card-button">Sign-in</button>
             </form>
-            
+
+            <form action="Login.jsp" method="POST">
+                <button type="submit" class="card-button secondary">Login</button>
+            </form>
+
         </div>
+
+    </div>
+
+</main>
+        
+        
         
     </body>
 </html>

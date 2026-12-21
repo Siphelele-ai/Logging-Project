@@ -3,6 +3,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package database_layer_package;
+import connection_package.Connection_Class;
 import java.sql.*;
 import java.io.*;
 import java.util.*;
@@ -22,5 +23,43 @@ public class DAO_Class {
     4.Connection object should be created 
     */
     
+    Connection_Class connect = new Connection_Class();
+    public boolean register(String name, String lastname, String email, String password){
+        
+        /*
+        exception handling by using try with resource to prevent
+        data from leaking.
+        */
+        try(Connection conn = connect.getConnection()){
+            
+            /*
+            password should be hashed from the database
+            */
+            String hash = BCrypt.hashpw(password, BCrypt.gensalt(12));
+            /*
+            sql insert query to the database
+            */
+            String query = "INSERT INTO sign_in (username, last_name, email_adress, user_password) "
+                    + "values (?, ?, ?, ?)";
+            PreparedStatement pr = conn.prepareStatement(query);
+            
+            //store data into database
+            pr.setString(1, name);
+            pr.setString(2, lastname);
+            pr.setString(3, email);
+            pr.setString(4, hash);
+            
+            return pr.executeUpdate() > 0;// row it affected
+            
+        }catch(SQLException|ClassNotFoundException|IOException e){
+            e.printStackTrace();
+            return false;
+        }
+        
+    }
+    public void login(String username, String password){
+        
+        
+    }
     
 }
