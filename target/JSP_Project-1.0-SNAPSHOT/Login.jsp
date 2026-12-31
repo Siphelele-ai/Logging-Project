@@ -35,26 +35,11 @@
                 
                 <button type="submit" class="card-button">Submit</button>
                 
-
-                
             </form>
-            
+            <p style="color: red">${loginFailed}</p>
         </div>
         <%-- end of your .container --%>
 
-        <c:if test="${not empty sessionScope.successMessage}">
-            <div class="overlay" id="popup">
-                <div class="popup-box">
-                    <h3>Success</h3>
-                    <p><c:out value="${sessionScope.successMessage}"/></p>
-                    <button type="button"
-                            onclick="document.getElementById('popup').style.display='none'">OK</button>
-                </div>
-            </div>
-            <c:remove var="successMessage" scope="session"/>
-        </c:if>
-
-    </body>
         
     
 </html>

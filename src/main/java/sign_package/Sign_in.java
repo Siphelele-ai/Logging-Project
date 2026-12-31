@@ -87,12 +87,12 @@ public class Sign_in extends HttpServlet {
         registered 
         */
         if(ok){
-        session.setAttribute("SuccessMassage", "You are successfuly registered, please login");
+        session.setAttribute("registeredName", first_name);
         //redirect user to login page
-        response.sendRedirect("Login.jsp");
+        response.sendRedirect("Success_Registration.jsp");
         }else{
-            session.setAttribute("errorMsg", "Registration failed or user already exist");
-            response.sendRedirect("sign_in.jsp");
+        session.setAttribute("registrationFailed", true);
+            response.sendRedirect("RegistrationFailed.jsp");
         }
         
         }catch(Exception e){

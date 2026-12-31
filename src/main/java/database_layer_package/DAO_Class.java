@@ -57,9 +57,32 @@ public class DAO_Class {
         }
         
     }
-    public void login(String username, String password){
+    public boolean login(String email, String password){
+        //open a connection
+        try(Connection conn = connect.getConnection()){
+        //sql query
+        String query = "SELECT email_adress, user_password FROM sign_in "
+                + "WHERE email_adress = ? ";
         
-        
+       //Prevent sql injection 
+       try(PreparedStatement pr = conn.prepareStatement(query)){
+           pr.setString(1, email);
+           
+           //stores the results retrieved from the database
+           try(ResultSet result = pr.executeQuery()){
+               if(result.next()){
+                   String hash = result.getString("user_password");
+                   return BCrypt.checkpw(password, hash);
+               }
+           }
+       }
+       
+        }catch(SQLException|ClassNotFoundException|IOException e){
+           
+           e.printStackTrace();
+           throw new RuntimeException("Login failed.", e);
+        }
+        return false;
     }
     
 }

@@ -10,7 +10,6 @@
     <head>
         <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
         <link rel="stylesheet" href="style.css"/>
-        <link rel="stylesheet" href="popup.css"/>
         <title>Sign-in Page</title>
     </head>
     <body>
@@ -56,44 +55,7 @@
             
         </div>
 
-<%
-    String successMsg = (String) session.getAttribute("successMsg");
-    String errorMsg   = (String) session.getAttribute("errorMsg");
-    session.removeAttribute("successMsg");
-    session.removeAttribute("errorMsg");
-%>
-<% if (successMsg != null) { %>
-<div class="popup-overlay" id="popup">
-    <div class="popup-box success">
-        <div class="popup-icon">&#10003;</div>
-        <h2>Success</h2>
-        <p><%= successMsg %></p>
-        <button class="popup-btn" onclick="closePopup()">OK</button>
-    </div>
-</div>
-<% } else if (errorMsg != null) { %>
-<div class="popup-overlay" id="popup">
-    <div class="popup-box error">
-        <div class="popup-icon">&#10005;</div>
-        <h2>Oops</h2>
-        <p><%= errorMsg %></p>
-        <button class="popup-btn" onclick="closePopup()">Try again</button>
-    </div>
-</div>
-<% } %>
 
-<script>
-    function closePopup() {
-        const p = document.getElementById("popup");
-        if (p) p.remove();
-    }
-    // close when clicking the dark area outside the box
-    document.addEventListener("click", e => {
-        if (e.target.id === "popup") closePopup();
-    });
-    // optional: auto-close after 4 seconds
-    // setTimeout(closePopup, 4000);
-</script>
 
         
     </body>
